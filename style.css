@@ -560,6 +560,33 @@ body {
   margin: 0;
 }
 
+.retour-haut {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--vert-fonce);
+  border-radius: 999px;
+  background: var(--vert);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(20, 33, 26, 0.2);
+}
+
+.retour-haut:hover {
+  background: var(--vert-fonce);
+}
+
+.retour-haut:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 3px;
+}
+
 /* ---------- Petits écrans ---------- */
 
 @media (max-width: 860px) {
@@ -574,6 +601,11 @@ body {
 }
 
 @media (max-width: 640px) {
+  .retour-haut {
+    right: 16px;
+    bottom: 16px;
+  }
+
   .hero__contenu {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;

@@ -39,6 +39,7 @@ const totalPanier = document.getElementById("total-panier");
 const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
+const boutonRetourHaut = document.getElementById("retour-haut");
 
 // ---------- 4. Les fonctions ----------
 
@@ -245,6 +246,12 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+// Affiche le lien de retour après un peu de défilement.
+window.addEventListener("scroll", function () {
+  boutonRetourHaut.hidden = window.scrollY < 300;
+}, { passive: true });
+boutonRetourHaut.hidden = window.scrollY < 300;
 
 // ---------- 6. Démarrage ----------
 
