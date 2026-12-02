@@ -43,6 +43,8 @@ const zoneFiltres = document.getElementById("filtres");
 const boutonRetourHaut = document.getElementById("retour-haut");
 const champRecherche = document.getElementById("recherche-produits");
 const messageCatalogueVide = document.getElementById("catalogue-vide");
+const formulaireCommande = document.getElementById("formulaire-commande");
+const confirmationCommande = document.getElementById("confirmation-commande");
 
 // ---------- 4. Les fonctions ----------
 
@@ -113,6 +115,7 @@ function afficherProduits() {
 
 // Ajoute un produit au panier (ou augmente sa quantité)
 function ajouterAuPanier(id) {
+  confirmationCommande.textContent = "";
   const ligne = panier.find(function (l) {
     return l.id === id;
   });
@@ -138,6 +141,7 @@ function retirerDuPanier(id) {
 // Vide tout le panier
 function viderPanier() {
   panier = [];
+  confirmationCommande.textContent = "";
   afficherPanier();
 }
 
@@ -187,6 +191,7 @@ function afficherPanier() {
   listePanier.innerHTML = html;
   panierVide.hidden = panier.length > 0;
   boutonVider.disabled = panier.length === 0;
+  formulaireCommande.hidden = panier.length === 0;
   totalPanier.textContent = formaterPrix(calculerTotal());
   compteurPanier.textContent = compterArticles();
 }
@@ -261,6 +266,28 @@ listePanier.addEventListener("click", function (evenement) {
 
 // Clic sur « Vider le panier »
 boutonVider.addEventListener("click", viderPanier);
+
+// Valide les coordonnées puis confirme la commande de démonstration.
+formulaireCommande.addEventListener("submit", function (evenement) {
+  evenement.preventDefault();
+  if (!formulaireCommande.reportValidity() || panier.length === 0) {
+    return;
+  }
+
+  const nomClient = formulaireCommande.elements.nom.value.trim();
+  const emailClient = formulaireCommande.elements.email.value.trim();
+  const nombreArticles = compterArticles();
+  const totalCommande = formaterPrix(calculerTotal());
+
+  panier = [];
+  afficherPanier();
+  formulaireCommande.reset();
+  confirmationCommande.textContent =
+    "Merci " + nomClient + " ! Votre commande de démonstration (" +
+    nombreArticles + " article(s), " + totalCommande +
+    ") est confirmée. Un récapitulatif serait envoyé à " + emailClient +
+    ". Aucune commande réelle n'a été transmise.";
+});
 
 // Affiche le lien de retour après un peu de défilement.
 window.addEventListener("scroll", function () {

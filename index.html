@@ -80,6 +80,27 @@
       </div>
 
       <button class="bouton bouton--contour" id="bouton-vider" type="button">Vider le panier</button>
+
+      <form class="commande" id="formulaire-commande" hidden>
+        <h3 class="commande__titre">Finaliser ma commande</h3>
+
+        <label class="commande__label" for="nom-client">Nom complet</label>
+        <input class="commande__champ" id="nom-client" name="nom" type="text" autocomplete="name" minlength="2" required>
+
+        <label class="commande__label" for="email-client">Adresse e-mail</label>
+        <input class="commande__champ" id="email-client" name="email" type="email" autocomplete="email" required>
+
+        <label class="commande__label" for="telephone-client">Téléphone</label>
+        <input class="commande__champ" id="telephone-client" name="telephone" type="tel" autocomplete="tel" pattern="[0-9+().\s-]{8,20}" title="Saisissez un numéro de téléphone valide." required>
+
+        <label class="commande__label" for="adresse-client">Adresse de livraison</label>
+        <textarea class="commande__champ commande__adresse" id="adresse-client" name="adresse" autocomplete="street-address" minlength="8" required></textarea>
+
+        <p class="commande__aide">Démo : aucune commande réelle n'est envoyée et ces informations ne sont pas enregistrées.</p>
+        <button class="bouton" type="submit">Confirmer la commande</button>
+      </form>
+
+      <p class="commande__confirmation" id="confirmation-commande" role="status" aria-live="polite"></p>
     </aside>
   </main>
 

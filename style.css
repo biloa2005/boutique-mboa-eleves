@@ -577,6 +577,65 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.commande {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ligne);
+}
+
+.commande__titre {
+  margin: 0 0 4px;
+  font-family: var(--police-titre);
+  font-size: 1.1rem;
+}
+
+.commande__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.commande__champ {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--ligne);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--encre);
+  font: inherit;
+}
+
+.commande__champ:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+
+.commande__adresse {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.commande__aide {
+  margin: 4px 0;
+  color: var(--encre-douce);
+  font-size: 0.8rem;
+}
+
+.commande__confirmation {
+  margin: 14px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--vert-pale);
+  color: var(--vert-fonce);
+  font-size: 0.9rem;
+}
+
+.commande__confirmation:empty {
+  display: none;
+}
+
 /* ---------- Pied de page ---------- */
 
 .pied {
