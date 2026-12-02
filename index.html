@@ -47,6 +47,9 @@
     <section class="catalogue" id="catalogue" aria-labelledby="titre-catalogue">
       <h2 class="catalogue__titre" id="titre-catalogue">Nos produits</h2>
 
+      <label class="recherche" for="recherche-produits">Rechercher un produit</label>
+      <input class="recherche__champ" id="recherche-produits" type="search" placeholder="Ex. miel, savon, artisanat…" autocomplete="off">
+
       <div class="filtres" id="filtres">
         <button class="filtre filtre--actif" type="button" data-categorie="toutes" aria-pressed="true">Tous <span class="filtre__nombre"></span></button>
         <button class="filtre" type="button" data-categorie="alimentation" aria-pressed="false">Alimentation <span class="filtre__nombre"></span></button>
@@ -55,6 +58,7 @@
       </div>
 
       <div class="grille" id="grille-produits"></div>
+      <p class="catalogue__vide" id="catalogue-vide" role="status" hidden>Aucun produit ne correspond à votre recherche.</p>
     </section>
 
     <aside class="panier" id="panier" aria-labelledby="titre-panier">

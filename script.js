@@ -29,6 +29,7 @@ const nomsCategories = {
 
 let panier = [];               // chaque ligne : { id: 1, quantite: 2 }
 let categorieActive = "toutes"; // le filtre choisi
+let rechercheActive = "";
 
 // ---------- 3. Les éléments de la page ----------
 
@@ -40,6 +41,8 @@ const compteurPanier = document.getElementById("compteur-panier");
 const boutonVider = document.getElementById("bouton-vider");
 const zoneFiltres = document.getElementById("filtres");
 const boutonRetourHaut = document.getElementById("retour-haut");
+const champRecherche = document.getElementById("recherche-produits");
+const messageCatalogueVide = document.getElementById("catalogue-vide");
 
 // ---------- 4. Les fonctions ----------
 
@@ -73,13 +76,18 @@ function afficherCompteursFiltres() {
 
 // Affiche les cartes produits (en tenant compte du filtre actif)
 function afficherProduits() {
-  let liste = produits;
-
-  if (categorieActive !== "toutes") {
-    liste = produits.filter(function (produit) {
-      return produit.categorie === categorieActive;
-    });
-  }
+  const terme = rechercheActive
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("fr");
+  const liste = produits.filter(function (produit) {
+    const categorieCorrespond = categorieActive === "toutes" || produit.categorie === categorieActive;
+    const texteProduit = (produit.nom + " " + nomsCategories[produit.categorie])
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("fr");
+    return categorieCorrespond && texteProduit.includes(terme);
+  });
 
   let html = "";
   liste.forEach(function (produit) {
@@ -100,6 +108,7 @@ function afficherProduits() {
   });
 
   grilleProduits.innerHTML = html;
+  messageCatalogueVide.hidden = liste.length > 0;
 }
 
 // Ajoute un produit au panier (ou augmente sa quantité)
@@ -219,6 +228,12 @@ zoneFiltres.addEventListener("click", function (evenement) {
     b.setAttribute("aria-pressed", b === bouton);
   });
 
+  afficherProduits();
+});
+
+// Recherche instantanée, combinée au filtre de catégorie actif.
+champRecherche.addEventListener("input", function () {
+  rechercheActive = champRecherche.value.trim();
   afficherProduits();
 });
 
